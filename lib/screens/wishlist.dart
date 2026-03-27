@@ -1,0 +1,201 @@
+import 'package:flutter/material.dart';
+import '../controller/wishlist_controller.dart';
+import '../controller/cart_controller.dart';
+
+class WishlistPage extends StatefulWidget {
+  const WishlistPage({super.key});
+
+  @override
+  State<WishlistPage> createState() => _WishlistPageState();
+}
+
+class _WishlistPageState extends State<WishlistPage> {
+
+  @override
+  Widget build(BuildContext context) {
+
+    final items = WishlistController.wishlist;
+
+    return Scaffold(
+      backgroundColor: const Color(0xffF5F5F5),
+
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const Text(
+          "My Wishlist",
+          style: TextStyle(color: Colors.black),
+        ),
+        centerTitle: true,
+        actions: [
+          TextButton(
+            onPressed: () {
+              setState(() {
+                WishlistController.clear();
+              });
+            },
+            child: const Text(
+              "Clear All",
+              style: TextStyle(color: Colors.red),
+            ),
+          )
+        ],
+      ),
+
+      body: items.isEmpty
+          ? const Center(
+              child: Text(
+                "Your wishlist is empty",
+                style: TextStyle(fontSize: 16),
+              ),
+            )
+          : Column(
+              children: [
+
+                /// 🔽 LIST
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+
+                      final product = items[index];
+
+                      return Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Row(
+                          children: [
+
+                            /// 🖼️ صورة
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Image.asset(
+                                product["image"],
+                                width: 60,
+                                height: 60,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+
+                            const SizedBox(width: 10),
+
+                            /// 📝 بيانات
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    product["name"],
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 5),
+                                  Text(
+                                    "\$${product["price"]}",
+                                    style: const TextStyle(
+                                      color: Colors.purple,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            /// ❤️ Remove
+                            IconButton(
+                              icon: const Icon(
+                                Icons.favorite,
+                                color: Colors.red,
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  WishlistController.remove(product);
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+
+                /// 💰 TOTAL + BUTTON
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+
+                      /// Total
+                      Row(
+                        mainAxisAlignment:
+                            MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            "Total Value",
+                            style: TextStyle(fontSize: 16),
+                          ),
+                          Text(
+                            "\$${WishlistController.totalPrice()}",
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.purple,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      /// 🔥 Add All to Cart
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+
+                              /// إضافة كل العناصر للكارت
+                              CartController.cart.addAll(items);
+
+                              /// فاضي الويش ليست
+                              WishlistController.clear();
+                            });
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text("All items added to cart"),
+                                duration: Duration(seconds: 1),
+                              ),
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.purple,
+                            padding: const EdgeInsets.all(15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text("Add All to Cart"),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+    );
+  }
+}
