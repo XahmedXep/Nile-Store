@@ -61,7 +61,7 @@ total += price * quantity;
 
                       ...CartController.cart.map((product) {
                         return cartItem(product);
-                      }).toList(),
+                      }),
 
                       const SizedBox(height: 10),
 

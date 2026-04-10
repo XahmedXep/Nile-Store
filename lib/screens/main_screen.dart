@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nile_store/screens/wishlist.dart';
 import 'home_screen.dart';
 import 'cart_page.dart';
+import 'profile_view.dart';
 
 
 class MainScreen extends StatefulWidget {
@@ -18,7 +19,7 @@ class _MainScreenState extends State<MainScreen> {
     const HomeScreen(),
     const WishlistPage(),
      CartPage(),
-    const Center(child: Text("Profile Screen")),
+    const ProfilePage(),
   ];
 
   @override

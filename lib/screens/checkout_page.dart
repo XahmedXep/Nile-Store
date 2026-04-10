@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../controller/order_controller.dart';
 
-class CheckoutPage extends StatefulWidget {
+class CheckoutPage extends StatefulWidget {            
   const CheckoutPage({super.key});
 
   @override
@@ -10,7 +10,7 @@ class CheckoutPage extends StatefulWidget {
 
 class _CheckoutPageState extends State<CheckoutPage> {
   int selectedDelivery = 0;
-  int selectedPayment = 0;
+  int selectedPayment = 0; 
 
   List<Map<String, dynamic>> items = [];
 
@@ -26,7 +26,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
     items = OrderController.orderItems;
   }
 
-  /// 💰 الحسابات (متصلحة 🔥)
+  /// ✅ تحقق من الفورم
+  bool isFormValid() {
+    return nameController.text.isNotEmpty &&
+        phoneController.text.isNotEmpty &&
+        addressController.text.isNotEmpty &&
+        cityController.text.isNotEmpty;
+  }
+
   double getSubtotal() {
     double total = 0;
 
@@ -81,7 +88,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
               padding: const EdgeInsets.all(12),
               children: [
 
-                /// 🛒 Order Items
                 const Text("Order Items",
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
 
@@ -126,11 +132,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
                       ],
                     ),
                   );
-                }).toList(),
+                }),
 
                 const SizedBox(height: 10),
 
-                /// 🎟 Promo Code
                 buildSection(
                   icon: Icons.local_offer,
                   title: "Promo Code",
@@ -140,6 +145,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         child: TextField(
                           controller: promoController,
                           decoration: inputStyle("Enter code"),
+                          onChanged: (_) => setState(() {}),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -156,7 +162,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
                 const SizedBox(height: 10),
 
-                /// 🚚 Delivery Options
                 buildSection(
                   icon: Icons.local_shipping,
                   title: "Delivery Options",
@@ -170,26 +175,40 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
                 const SizedBox(height: 10),
 
-                /// 📍 Address
                 buildSection(
                   icon: Icons.location_on,
                   title: "Delivery Address",
                   child: Column(
                     children: [
-                      TextField(controller: nameController, decoration: inputStyle("Full Name")),
+                      TextField(
+                        controller: nameController,
+                        decoration: inputStyle("Full Name"),
+                        onChanged: (_) => setState(() {}),
+                      ),
                       const SizedBox(height: 10),
-                      TextField(controller: phoneController, decoration: inputStyle("Phone")),
+                      TextField(
+                        controller: phoneController,
+                        decoration: inputStyle("Phone"),
+                        onChanged: (_) => setState(() {}),
+                      ),
                       const SizedBox(height: 10),
-                      TextField(controller: addressController, decoration: inputStyle("Address")),
+                      TextField(
+                        controller: addressController,
+                        decoration: inputStyle("Address"),
+                        onChanged: (_) => setState(() {}),
+                      ),
                       const SizedBox(height: 10),
-                      TextField(controller: cityController, decoration: inputStyle("City")),
+                      TextField(
+                        controller: cityController,
+                        decoration: inputStyle("City"),
+                        onChanged: (_) => setState(() {}),
+                      ),
                     ],
                   ),
                 ),
 
                 const SizedBox(height: 10),
 
-                /// 💳 Payment
                 buildSection(
                   icon: Icons.payment,
                   title: "Payment Method",
@@ -203,7 +222,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
                 const SizedBox(height: 10),
 
-                /// 📦 Order Summary
                 buildSection(
                   icon: Icons.receipt,
                   title: "Order Summary",
@@ -218,9 +236,61 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 80),
               ],
             ),
+
+      /// 🔥 البوتوم الاحترافي
+      bottomNavigationBar: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 10,
+            ),
+          ],
+        ),
+        child: GestureDetector(
+          onTap: isFormValid()
+              ? () {
+                  print("Order Sent 🔥");
+                }
+              : null,
+          child: Container(
+            height: 55,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              gradient: isFormValid()
+    ? const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color(0xff8E2DE2), // موف فاتح
+          Color(0xff4A00E0), // موف غامق
+        ],
+      )
+                  : LinearGradient(
+                      colors: [
+                        Colors.grey.shade400,
+                        Colors.grey.shade400,
+                      ],
+                    ),
+            ),
+            child: const Center(
+              child: Text(
+                "Confirm Order",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
