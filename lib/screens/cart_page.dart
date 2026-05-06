@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../controller/cart_controller.dart';
-import '../controller/order_controller.dart'; // ✅ جديد
-import '../screens/checkout_page.dart'; // ✅ جديد
+import '../controller/order_controller.dart';
+import '../screens/checkout_page.dart';
 
 class CartPage extends StatefulWidget {
   const CartPage({super.key});
@@ -16,24 +16,27 @@ class _CartPageState extends State<CartPage> {
     double total = 0;
     for (var item in CartController.cart) {
       double price = (item["price"] ?? 0).toDouble();
-int quantity = item["quantity"] ?? 1;
-
-total += price * quantity;
+      int quantity = item["quantity"] ?? 1;
+      total += price * quantity;
     }
     return total;
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+      backgroundColor: theme.scaffoldBackgroundColor,
 
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
-        title: const Text(
+        title: Text(
           "Shopping Cart",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(
+            color: theme.textTheme.bodyLarge?.color,
+          ),
         ),
         actions: [
           Container(
@@ -51,10 +54,16 @@ total += price * quantity;
       body: Column(
         children: [
 
-          /// 🛒 المنتجات
           Expanded(
             child: CartController.cart.isEmpty
-                ? const Center(child: Text("Cart is empty"))
+                ? Center(
+                    child: Text(
+                      "Cart is empty",
+                      style: TextStyle(
+                        color: theme.textTheme.bodyMedium?.color,
+                      ),
+                    ),
+                  )
                 : ListView(
                     padding: const EdgeInsets.all(12),
                     children: [
@@ -70,16 +79,19 @@ total += price * quantity;
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         height: 60,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: theme.cardColor,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
                           children: [
                             const Icon(Icons.local_offer, color: Colors.purple),
                             const SizedBox(width: 10),
-                            const Expanded(
+                            Expanded(
                               child: TextField(
-                                decoration: InputDecoration(
+                                style: TextStyle(
+                                  color: theme.textTheme.bodyMedium?.color,
+                                ),
+                                decoration: const InputDecoration(
                                   hintText: "Enter promo code",
                                   border: InputBorder.none,
                                 ),
@@ -99,7 +111,7 @@ total += price * quantity;
                       Container(
                         padding: const EdgeInsets.all(15),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: theme.cardColor,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
@@ -131,7 +143,7 @@ total += price * quantity;
                   ),
           ),
 
-          /// ✅ زرار Checkout (المهم)
+          /// زرار Checkout
           Container(
             padding: const EdgeInsets.all(15),
             child: ElevatedButton(
@@ -144,7 +156,6 @@ total += price * quantity;
               ),
               onPressed: () {
 
-                /// 🛑 لو الكارت فاضي
                 if (CartController.cart.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text("Cart is empty")),
@@ -152,10 +163,8 @@ total += price * quantity;
                   return;
                 }
 
-                /// 📦 نقل المنتجات للـ Checkout
                 OrderController.orderItems = List.from(CartController.cart);
 
-                /// 🚀 الانتقال
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -174,19 +183,19 @@ total += price * quantity;
     );
   }
 
-  /// 🧩 عنصر المنتج
   Widget cartItem(Map<String, dynamic> product) {
+    final theme = Theme.of(context);
+
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.cardColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
 
-          /// صورة
           Container(
             width: 70,
             height: 70,
@@ -201,14 +210,16 @@ total += price * quantity;
 
           const SizedBox(width: 10),
 
-          /// البيانات
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   product["name"],
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: theme.textTheme.bodyLarge?.color,
+                  ),
                 ),
                 const SizedBox(height: 5),
                 Text(
@@ -230,7 +241,12 @@ total += price * quantity;
                     ),
 
                     const SizedBox(width: 10),
-                    Text("${product["quantity"]}"),
+                    Text(
+                      "${product["quantity"]}",
+                      style: TextStyle(
+                        color: theme.textTheme.bodyMedium?.color,
+                      ),
+                    ),
                     const SizedBox(width: 10),
 
                     GestureDetector(
@@ -261,27 +277,42 @@ total += price * quantity;
   }
 
   Widget quantityButton(IconData icon) {
+    final theme = Theme.of(context);
+
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: Colors.grey[200],
+        color: theme.cardColor,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Icon(icon, size: 16),
+      child: Icon(
+        icon,
+        size: 16,
+        color: theme.textTheme.bodyMedium?.color,
+      ),
     );
   }
 
   Widget summaryRow(String title, String value, {bool isTotal = false}) {
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title),
+          Text(
+            title,
+            style: TextStyle(
+              color: theme.textTheme.bodyMedium?.color,
+            ),
+          ),
           Text(
             value,
             style: TextStyle(
-              color: isTotal ? Colors.purple : Colors.black,
+              color: isTotal
+                  ? Colors.purple
+                  : theme.textTheme.bodyMedium?.color,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
             ),
           ),

@@ -83,7 +83,7 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F7),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -252,7 +252,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 child: RichText(
                   text: TextSpan(
                     text: "Already have an account? ",
-                    style: const TextStyle(color: Colors.black),
+                    style: const TextStyle(color: Colors.grey),
                     children: [
                       TextSpan(
                         text: "Log In",

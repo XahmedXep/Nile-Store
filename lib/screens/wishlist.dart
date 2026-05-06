@@ -14,17 +14,20 @@ class _WishlistPageState extends State<WishlistPage> {
   @override
   Widget build(BuildContext context) {
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final items = WishlistController.wishlist;
 
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
+        title: Text(
           "My Wishlist",
-          style: TextStyle(color: Colors.black),
+          style: TextStyle(
+            color: isDark ? Colors.white : Colors.black,
+          ),
         ),
         centerTitle: true,
         actions: [
@@ -43,10 +46,13 @@ class _WishlistPageState extends State<WishlistPage> {
       ),
 
       body: items.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
                 "Your wishlist is empty",
-                style: TextStyle(fontSize: 16),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: isDark ? Colors.white : Colors.black,
+                ),
               ),
             )
           : Column(
@@ -65,7 +71,9 @@ class _WishlistPageState extends State<WishlistPage> {
                             horizontal: 16, vertical: 8),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: isDark
+                              ? const Color(0xFF1A1A22)
+                              : Colors.white,
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Row(
@@ -91,8 +99,11 @@ class _WishlistPageState extends State<WishlistPage> {
                                 children: [
                                   Text(
                                     product["name"],
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.bold,
+                                      color: isDark
+                                          ? Colors.white
+                                          : Colors.black,
                                     ),
                                   ),
                                   const SizedBox(height: 5),
@@ -130,7 +141,9 @@ class _WishlistPageState extends State<WishlistPage> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDark
+                        ? const Color(0xFF1A1A22)
+                        : Colors.white,
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(20),
                     ),
@@ -143,9 +156,14 @@ class _WishlistPageState extends State<WishlistPage> {
                         mainAxisAlignment:
                             MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             "Total Value",
-                            style: TextStyle(fontSize: 16),
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: isDark
+                                  ? Colors.white
+                                  : Colors.black,
+                            ),
                           ),
                           Text(
                             "\$${WishlistController.totalPrice()}",
@@ -167,10 +185,7 @@ class _WishlistPageState extends State<WishlistPage> {
                           onPressed: () {
                             setState(() {
 
-                              /// إضافة كل العناصر للكارت
                               CartController.cart.addAll(items);
-
-                              /// فاضي الويش ليست
                               WishlistController.clear();
                             });
 

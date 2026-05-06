@@ -15,7 +15,7 @@ class _SearchScreenState extends State<SearchScreen> {
   List<Map<String, String>> products = [
     {"name": "Headphones"},
     {"name": "Smart Watch"},
-    {"name": "iPhone"},
+    {"name": "iPhone 17 pro max"},
     {"name": "Camera"},
     {"name": "Sunglasses"},
     {"name": "Earbuds"},

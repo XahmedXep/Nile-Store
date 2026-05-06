@@ -26,6 +26,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: screens[currentIndex],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,

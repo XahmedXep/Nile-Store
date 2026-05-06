@@ -3,6 +3,8 @@ import 'package:nile_store/screens/forgot_password.dart';
 import 'package:nile_store/screens/sign_up.dart';
 import 'screens/main_screen.dart';
 
+/// ✅ ده الجديد (برا أي class)
+ValueNotifier<bool> isDarkMode = ValueNotifier(false);
 
 void main() {
   runApp(const MyApp());
@@ -13,20 +15,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+    /// 👇 بدل MaterialApp العادي
+    return ValueListenableBuilder(
+      valueListenable: isDarkMode,
+      builder: (context, value, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData.light(),
+          darkTheme: ThemeData.dark(),
+          themeMode: value ? ThemeMode.dark : ThemeMode.light,
+          home: const LoginScreen(),
+        );
+      },
     );
   }
 }
-
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+      backgroundColor:
+          isDark ? const Color(0xFF0F0F1A) : const Color(0xffF5F5F5),
+
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: ListView(
@@ -35,43 +49,53 @@ class LoginScreen extends StatelessWidget {
 
             /// 🖼️ Image
             Container(
-  height: 140,
-  width: double.infinity,
-  decoration: BoxDecoration(
-    borderRadius: BorderRadius.circular(20),
-  ),
-  clipBehavior: Clip.hardEdge, // 👈 مهم عشان البوردر
-  child: Image.asset(
-    "assets/Gemini_Generated_Image_9nvih49nvih49nvi.png",
-    fit: BoxFit.cover,
-  ),
-),
+              height: 140,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              clipBehavior: Clip.hardEdge,
+              child: Image.asset(
+                "assets/Gemini_Generated_Image_9nvih49nvih49nvi.png",
+                fit: BoxFit.cover,
+              ),
+            ),
 
             const SizedBox(height: 20),
 
-            /// 📝 Title
-            const Text(
+            Text(
               "Welcome Back",
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white : Colors.black,
+              ),
             ),
 
             const SizedBox(height: 5),
 
-            const Text(
+            Text(
               "Sign in to continue",
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey),
+              style: TextStyle(
+                color: isDark ? Colors.grey[400] : Colors.grey,
+              ),
             ),
 
             const SizedBox(height: 30),
 
-            /// 📧 Email
             TextField(
+              style: TextStyle(color: isDark ? Colors.white : Colors.black),
               decoration: InputDecoration(
                 labelText: "Email",
                 hintText: "Enter your email",
-                prefixIcon: const Icon(Icons.email),
+                hintStyle:
+                    TextStyle(color: isDark ? Colors.grey : Colors.grey),
+                labelStyle:
+                    TextStyle(color: isDark ? Colors.white : Colors.black),
+                prefixIcon: Icon(Icons.email,
+                    color: isDark ? Colors.white : Colors.grey),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
@@ -85,13 +109,18 @@ class LoginScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            /// 🔒 Password
             TextField(
               obscureText: true,
+              style: TextStyle(color: isDark ? Colors.white : Colors.black),
               decoration: InputDecoration(
                 labelText: "Password",
                 hintText: "Enter your password",
-                prefixIcon: const Icon(Icons.lock), // 👈 عدلت الأيقونة
+                hintStyle:
+                    TextStyle(color: isDark ? Colors.grey : Colors.grey),
+                labelStyle:
+                    TextStyle(color: isDark ? Colors.white : Colors.black),
+                prefixIcon: Icon(Icons.lock,
+                    color: isDark ? Colors.white : Colors.grey),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
@@ -105,7 +134,6 @@ class LoginScreen extends StatelessWidget {
 
             const SizedBox(height: 10),
 
-            /// ❓ Forgot Password
             Align(
               alignment: Alignment.centerRight,
               child: GestureDetector(
@@ -126,7 +154,6 @@ class LoginScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            /// 🔥 Log In Button
             GestureDetector(
               onTap: () {
                 Navigator.pushReplacement(
@@ -137,59 +164,57 @@ class LoginScreen extends StatelessWidget {
                 );
               },
               child: Container(
-  height: 50,
-  decoration: BoxDecoration(
-    borderRadius: BorderRadius.circular(30),
-    gradient: const LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        Color(0xff8E2DE2),
-        Color.fromARGB(255, 153, 0, 224),
-      ],
-    ),
-  ),
-  child: const Center(
-    child: Text(
-      "Log In",
-      style: TextStyle(
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-      ),
-    ),
-  ),
-),
+                height: 50,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xff8E2DE2),
+                      Color.fromARGB(255, 153, 0, 224),
+                    ],
+                  ),
+                ),
+                child: const Center(
+                  child: Text(
+                    "Log In",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
             ),
 
             const SizedBox(height: 20),
 
-            /// 🆕 Sign Up
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text("Don't have an account? "),
+                Text(
+                  "Don't have an account? ",
+                  style: TextStyle(
+                      color: isDark ? Colors.white : Colors.black),
+                ),
                 GestureDetector(
                   onTap: () {
-                    print("Sign Up Clicked");
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SignUpPage(),
+                      ),
+                    );
                   },
-                  child: GestureDetector(
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const SignUpPage(),
-      ),
-    );
-  },
-  child: const Text(
-    "Sign Up",
-    style: TextStyle(
-      color: Colors.purple,
-      fontWeight: FontWeight.bold,
-    ),
-  ),
-)
-                ),
+                  child: const Text(
+                    "Sign Up",
+                    style: TextStyle(
+                      color: Colors.purple,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                )
               ],
             ),
           ],
