@@ -16,6 +16,6 @@ class WishlistController {
   }
 
   static double totalPrice() {
-    return wishlist.fold(0, (sum, item) => sum + item["price"]);
+    return wishlist.fold(0, (sum, item) => sum + (item["price"] ?? 0));
   }
 }

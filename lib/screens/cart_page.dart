@@ -197,16 +197,19 @@ class _CartPageState extends State<CartPage> {
         children: [
 
           Container(
-            width: 70,
-            height: 70,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              image: DecorationImage(
-                image: AssetImage(product["image"]),
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
+  width: 70,
+  height: 70,
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(10),
+  ),
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(10),
+    child: Image.network(
+      product["image"],
+      fit: BoxFit.contain,
+    ),
+  ),
+),
 
           const SizedBox(width: 10),
 
@@ -223,7 +226,7 @@ class _CartPageState extends State<CartPage> {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  "\$${product["price"]}",
+                 "\$${product["price"] ?? 0}",
                   style: const TextStyle(color: Colors.purple),
                 ),
                 const SizedBox(height: 8),

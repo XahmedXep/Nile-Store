@@ -30,8 +30,9 @@ class CartController {
   static void decreaseQuantity(Map<String, dynamic> product) {
     int index = cart.indexWhere((item) => item["name"] == product["name"]);
     if (index != -1) {
-      if (cart[index]["quantity"] > 1) {
-        cart[index]["quantity"]--;
+      if ((cart[index]["quantity"] ?? 1) > 1) {
+       cart[index]["quantity"] =
+    (cart[index]["quantity"] ?? 1) - 1;;
       } else {
         cart.removeAt(index);
       }

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../controller/order_controller.dart';
+import '../controller/cart_controller.dart';
+import '../data/app_data.dart';
+import '../models/order_model.dart';
 
 class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key});
@@ -35,11 +38,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   double getSubtotal() {
     double total = 0;
+
     for (var item in items) {
       double price = double.tryParse(item["price"].toString()) ?? 0;
       int quantity = item["quantity"] ?? 1;
+
       total += price * quantity;
     }
+
     return total;
   }
 
@@ -49,7 +55,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
     return promoController.text == "SALE10" ? 10 : 0;
   }
 
-  double getTotal() => getSubtotal() + getDeliveryPrice() - getDiscount();
+  double getTotal() =>
+      getSubtotal() + getDeliveryPrice() - getDiscount();
 
   @override
   Widget build(BuildContext context) {
@@ -63,10 +70,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
         elevation: 0,
         title: Text(
           "Checkout",
-          style: TextStyle(color: theme.textTheme.bodyLarge?.color),
+          style: TextStyle(
+            color: theme.textTheme.bodyLarge?.color,
+          ),
         ),
-        leading: Icon(Icons.arrow_back,
-            color: theme.textTheme.bodyLarge?.color),
+        leading: Icon(
+          Icons.arrow_back,
+          color: theme.textTheme.bodyLarge?.color,
+        ),
       ),
 
       body: items.isEmpty
@@ -103,6 +114,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     ),
                     child: Row(
                       children: [
+
                         Container(
                           width: 60,
                           height: 60,
@@ -114,11 +126,15 @@ class _CheckoutPageState extends State<CheckoutPage> {
                             ),
                           ),
                         ),
+
                         const SizedBox(width: 10),
+
                         Expanded(
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment:
+                                CrossAxisAlignment.start,
                             children: [
+
                               Text(
                                 item["name"],
                                 style: TextStyle(
@@ -126,15 +142,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                   color: theme.textTheme.bodyLarge?.color,
                                 ),
                               ),
+
                               const SizedBox(height: 5),
+
                               Text(
                                 "\$${item["price"]}",
-                                style:
-                                    const TextStyle(color: Colors.purple),
+                                style: const TextStyle(
+                                  color: Colors.purple,
+                                ),
                               ),
                             ],
                           ),
                         ),
+
                         Text(
                           "x${item["quantity"]}",
                           style: TextStyle(
@@ -155,22 +175,27 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   title: "Promo Code",
                   child: Row(
                     children: [
+
                       Expanded(
                         child: TextField(
                           controller: promoController,
                           style: TextStyle(
-                            color: theme.textTheme.bodyMedium?.color,
+                            color:
+                                theme.textTheme.bodyMedium?.color,
                           ),
-                          decoration: inputStyle(context, "Enter code"),
+                          decoration:
+                              inputStyle(context, "Enter code"),
                           onChanged: (_) => setState(() {}),
                         ),
                       ),
+
                       const SizedBox(width: 10),
+
                       ElevatedButton(
                         style: buttonStyle(),
                         onPressed: () => setState(() {}),
                         child: const Text("Apply"),
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -183,8 +208,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   title: "Delivery Options",
                   child: Column(
                     children: [
-                      deliveryItem(context, "Standard Delivery", "\$5", 0),
-                      deliveryItem(context, "Express Delivery", "\$15", 1),
+                      deliveryItem(
+                        context,
+                        "Standard Delivery",
+                        "\$5",
+                        0,
+                      ),
+
+                      deliveryItem(
+                        context,
+                        "Express Delivery",
+                        "\$15",
+                        1,
+                      ),
                     ],
                   ),
                 ),
@@ -197,10 +233,30 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   title: "Delivery Address",
                   child: Column(
                     children: [
-                      textField(context, nameController, "Full Name"),
-                      textField(context, phoneController, "Phone"),
-                      textField(context, addressController, "Address"),
-                      textField(context, cityController, "City"),
+
+                      textField(
+                        context,
+                        nameController,
+                        "Full Name",
+                      ),
+
+                      textField(
+                        context,
+                        phoneController,
+                        "Phone",
+                      ),
+
+                      textField(
+                        context,
+                        addressController,
+                        "Address",
+                      ),
+
+                      textField(
+                        context,
+                        cityController,
+                        "City",
+                      ),
                     ],
                   ),
                 ),
@@ -213,8 +269,20 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   title: "Payment Method",
                   child: Column(
                     children: [
-                      paymentItem(context, "Cash on Delivery", Icons.money, 0),
-                      paymentItem(context, "Credit Card", Icons.credit_card, 1),
+
+                      paymentItem(
+                        context,
+                        "Cash on Delivery",
+                        Icons.money,
+                        0,
+                      ),
+
+                      paymentItem(
+                        context,
+                        "Credit Card",
+                        Icons.credit_card,
+                        1,
+                      ),
                     ],
                   ),
                 ),
@@ -227,11 +295,33 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   title: "Order Summary",
                   child: Column(
                     children: [
-                      summaryRow(context, "Subtotal", getSubtotal()),
-                      summaryRow(context, "Delivery", getDeliveryPrice()),
-                      summaryRow(context, "Discount", -getDiscount()),
+
+                      summaryRow(
+                        context,
+                        "Subtotal",
+                        getSubtotal(),
+                      ),
+
+                      summaryRow(
+                        context,
+                        "Delivery",
+                        getDeliveryPrice(),
+                      ),
+
+                      summaryRow(
+                        context,
+                        "Discount",
+                        -getDiscount(),
+                      ),
+
                       const Divider(),
-                      summaryRow(context, "Total", getTotal(), isTotal: true),
+
+                      summaryRow(
+                        context,
+                        "Total",
+                        getTotal(),
+                        isTotal: true,
+                      ),
                     ],
                   ),
                 ),
@@ -245,25 +335,69 @@ class _CheckoutPageState extends State<CheckoutPage> {
         decoration: BoxDecoration(
           color: theme.cardColor,
           boxShadow: const [
-            BoxShadow(color: Colors.black12, blurRadius: 10),
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 10,
+            ),
           ],
         ),
-        child: Container(
-          height: 55,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            gradient: isFormValid()
-                ? const LinearGradient(
-                    colors: [Color(0xff8E2DE2), Color(0xff4A00E0)],
-                  )
-                : LinearGradient(
-                    colors: [Colors.grey.shade400, Colors.grey.shade400],
-                  ),
-          ),
-          child: const Center(
-            child: Text(
-              "Confirm Order",
-              style: TextStyle(color: Colors.white, fontSize: 18),
+        child: GestureDetector(
+          onTap: isFormValid()
+              ? () {
+
+                  orders.add(
+                    OrderModel(
+                      products: List.from(items),
+                      total: getTotal(),
+                      date: DateTime.now(),
+                    ),
+                  );
+
+                  OrderController.orderItems.clear();
+
+                  CartController.cart.clear();
+
+                  setState(() {
+                    items.clear();
+                  });
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        "Order Confirmed Successfully",
+                      ),
+                    ),
+                  );
+
+                  Navigator.pop(context);
+                }
+              : null,
+          child: Container(
+            height: 55,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              gradient: isFormValid()
+                  ? const LinearGradient(
+                      colors: [
+                        Color(0xff8E2DE2),
+                        Color(0xff4A00E0),
+                      ],
+                    )
+                  : LinearGradient(
+                      colors: [
+                        Colors.grey.shade400,
+                        Colors.grey.shade400,
+                      ],
+                    ),
+            ),
+            child: const Center(
+              child: Text(
+                "Confirm Order",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                ),
+              ),
             ),
           ),
         ),
@@ -271,65 +405,100 @@ class _CheckoutPageState extends State<CheckoutPage> {
     );
   }
 
-  Widget textField(BuildContext context, controller, hint) {
+  Widget textField(
+    BuildContext context,
+    controller,
+    hint,
+  ) {
     final theme = Theme.of(context);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: TextField(
         controller: controller,
-        style: TextStyle(color: theme.textTheme.bodyMedium?.color),
+        style: TextStyle(
+          color: theme.textTheme.bodyMedium?.color,
+        ),
         decoration: inputStyle(context, hint),
         onChanged: (_) => setState(() {}),
       ),
     );
   }
 
-  Widget summaryRow(BuildContext context, String title, double value,
-      {bool isTotal = false}) {
+  Widget summaryRow(
+    BuildContext context,
+    String title,
+    double value, {
+    bool isTotal = false,
+  }) {
     final theme = Theme.of(context);
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment:
+          MainAxisAlignment.spaceBetween,
       children: [
-        Text(title,
-            style: TextStyle(color: theme.textTheme.bodyMedium?.color)),
+
+        Text(
+          title,
+          style: TextStyle(
+            color: theme.textTheme.bodyMedium?.color,
+          ),
+        ),
+
         Text(
           "\$${value.toStringAsFixed(2)}",
           style: TextStyle(
             color: isTotal
                 ? Colors.purple
                 : theme.textTheme.bodyMedium?.color,
-            fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
+            fontWeight:
+                isTotal ? FontWeight.bold : FontWeight.normal,
           ),
         ),
       ],
     );
   }
 
-  Widget paymentItem(BuildContext context, String title, IconData icon, int index) {
+  Widget paymentItem(
+    BuildContext context,
+    String title,
+    IconData icon,
+    int index,
+  ) {
     final theme = Theme.of(context);
 
     return GestureDetector(
-      onTap: () => setState(() => selectedPayment = index),
+      onTap: () =>
+          setState(() => selectedPayment = index),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: selectedPayment == index ? Colors.purple : Colors.grey,
+            color: selectedPayment == index
+                ? Colors.purple
+                : Colors.grey,
             width: 2,
           ),
         ),
         child: Row(
           children: [
-            Icon(icon, color: Colors.purple),
+
+            Icon(
+              icon,
+              color: Colors.purple,
+            ),
+
             const SizedBox(width: 10),
+
             Expanded(
               child: Text(
                 title,
-                style: TextStyle(color: theme.textTheme.bodyMedium?.color),
+                style: TextStyle(
+                  color:
+                      theme.textTheme.bodyMedium?.color,
+                ),
               ),
             ),
           ],
@@ -338,39 +507,56 @@ class _CheckoutPageState extends State<CheckoutPage> {
     );
   }
 
-  Widget deliveryItem(BuildContext context, String title, String price, int index) {
+  Widget deliveryItem(
+    BuildContext context,
+    String title,
+    String price,
+    int index,
+  ) {
     final theme = Theme.of(context);
 
     return GestureDetector(
-      onTap: () => setState(() => selectedDelivery = index),
+      onTap: () =>
+          setState(() => selectedDelivery = index),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: selectedDelivery == index ? Colors.purple : Colors.grey,
+            color: selectedDelivery == index
+                ? Colors.purple
+                : Colors.grey,
             width: 2,
           ),
         ),
         child: Row(
           children: [
+
             Icon(
               selectedDelivery == index
                   ? Icons.radio_button_checked
                   : Icons.radio_button_off,
               color: Colors.purple,
             ),
+
             const SizedBox(width: 10),
+
             Expanded(
               child: Text(
                 title,
-                style: TextStyle(color: theme.textTheme.bodyMedium?.color),
+                style: TextStyle(
+                  color:
+                      theme.textTheme.bodyMedium?.color,
+                ),
               ),
             ),
+
             Text(
               price,
-              style: TextStyle(color: theme.textTheme.bodyMedium?.color),
+              style: TextStyle(
+                color: theme.textTheme.bodyMedium?.color,
+              ),
             ),
           ],
         ),
@@ -378,11 +564,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
     );
   }
 
-  Widget buildSection(BuildContext context,
-      {required IconData icon,
-      required String title,
-      required Widget child}) {
-
+  Widget buildSection(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required Widget child,
+  }) {
     final theme = Theme.of(context);
 
     return Container(
@@ -392,12 +579,20 @@ class _CheckoutPageState extends State<CheckoutPage> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment:
+            CrossAxisAlignment.start,
         children: [
+
           Row(
             children: [
-              Icon(icon, color: Colors.purple),
+
+              Icon(
+                icon,
+                color: Colors.purple,
+              ),
+
               const SizedBox(width: 8),
+
               Text(
                 title,
                 style: TextStyle(
@@ -407,19 +602,26 @@ class _CheckoutPageState extends State<CheckoutPage> {
               ),
             ],
           ),
+
           const SizedBox(height: 10),
-          child
+
+          child,
         ],
       ),
     );
   }
 
-  InputDecoration inputStyle(BuildContext context, String hint) {
+  InputDecoration inputStyle(
+    BuildContext context,
+    String hint,
+  ) {
     final theme = Theme.of(context);
 
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(color: theme.hintColor),
+      hintStyle: TextStyle(
+        color: theme.hintColor,
+      ),
       filled: true,
       fillColor: theme.cardColor,
       border: OutlineInputBorder(
@@ -432,7 +634,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
   ButtonStyle buttonStyle() {
     return ElevatedButton.styleFrom(
       backgroundColor: Colors.purple,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 20,
+        vertical: 15,
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
       ),

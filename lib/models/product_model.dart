@@ -1,11 +1,33 @@
-class Product {
-  final String name;
+class ProductModel {
+  final int id;
+  final String title;
+  final String description;
   final double price;
-  final String image;
+  final double rating;
+  final String thumbnail;
+  final String category;
 
-  Product({
-    required this.name,
+  ProductModel({
+    required this.id,
+    required this.title,
+    required this.description,
     required this.price,
-    required this.image,
+    required this.rating,
+    required this.thumbnail,
+    required this.category,
   });
+
+  factory ProductModel.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ProductModel(
+      id: json['id'],
+      title: json['title'],
+      description: json['description'],
+      price: json['price'].toDouble(),
+      rating: json['rating'].toDouble(),
+      thumbnail: json['thumbnail'],
+      category: json['category'],
+    );
+  }
 }

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "977546972053",
+    "project_id": "nile-store-8deb7",
+    "storage_bucket": "nile-store-8deb7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:977546972053:android:8dfd55dd5fba8a75ebc49c",
+        "android_client_info": {
+          "package_name": "com.example.nile_store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "977546972053-5m1oo7o4m8nuhq21dn5h6l2mr0bq52p4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nile_store",
+            "certificate_hash": "11b4b8e7058d63e26a694d88b65935ae6a15ff08"
+          }
+        },
+        {
+          "client_id": "977546972053-vfjlspbq7319509l8ceohjffj2e96kv6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBex8hl5GDYeQv0NFr2WmAhbxNoMa3IRJQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "977546972053-vfjlspbq7319509l8ceohjffj2e96kv6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

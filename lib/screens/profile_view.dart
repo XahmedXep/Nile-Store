@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nile_store/main.dart';
 import 'settings_page.dart';
+import 'my_orders.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -18,11 +20,13 @@ class ProfilePage extends StatelessWidget {
             /// Avatar
             CircleAvatar(
               radius: 45,
-              backgroundColor: Theme.of(context).colorScheme.onSurface,
+              backgroundColor:
+                  Theme.of(context).colorScheme.onSurface,
               child: Icon(
                 Icons.person,
                 size: 50,
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color:
+                    Theme.of(context).scaffoldBackgroundColor,
               ),
             ),
 
@@ -30,11 +34,16 @@ class ProfilePage extends StatelessWidget {
 
             /// Name
             Text(
-              "username",
+              FirebaseAuth.instance.currentUser
+                      ?.displayName ??
+                  "User",
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w500,
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+                color: Theme.of(context)
+                    .textTheme
+                    .bodyLarge
+                    ?.color,
               ),
             ),
 
@@ -46,6 +55,15 @@ class ProfilePage extends StatelessWidget {
               icon: Icons.shopping_bag_outlined,
               text: "My Orders",
               color: Colors.purple,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const MyOrdersPage(),
+                  ),
+                );
+              },
             ),
 
             /// Settings
@@ -58,7 +76,8 @@ class ProfilePage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const SettingsPage(),
+                    builder: (context) =>
+                        const SettingsPage(),
                   ),
                 );
               },
@@ -91,14 +110,18 @@ class ProfilePage extends StatelessWidget {
             borderRadius: BorderRadius.circular(15),
           ),
           title: const Text("Confirm Logout"),
-          content: const Text("Are you sure you want to log out?"),
+          content: const Text(
+            "Are you sure you want to log out?",
+          ),
           actions: [
+
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
               },
               child: const Text("Cancel"),
             ),
+
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
@@ -106,14 +129,17 @@ class ProfilePage extends StatelessWidget {
                 Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const LoginScreen(),
+                    builder: (context) =>
+                        const LoginScreen(),
                   ),
                   (route) => false,
                 );
               },
               child: const Text(
                 "Logout",
-                style: TextStyle(color: Colors.red),
+                style: TextStyle(
+                  color: Colors.red,
+                ),
               ),
             ),
           ],
@@ -134,8 +160,12 @@ class ProfilePage extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 15),
+        margin: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 10,
+        ),
+        padding:
+            const EdgeInsets.symmetric(horizontal: 15),
         height: 70,
         decoration: BoxDecoration(
           color: isLogout
@@ -143,29 +173,40 @@ class ProfilePage extends StatelessWidget {
               : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(15),
 
-          // 👇 Border خفيف يدي فرق بين الكارد والبكجراوند
           border: Border.all(
-            color: Theme.of(context).dividerColor.withOpacity(0.1),
+            color: Theme.of(context)
+                .dividerColor
+                .withOpacity(0.1),
           ),
         ),
         child: Row(
           children: [
+
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: color.withOpacity(0.15),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius:
+                    BorderRadius.circular(10),
               ),
-              child: Icon(icon, color: color),
+              child: Icon(
+                icon,
+                color: color,
+              ),
             ),
+
             const SizedBox(width: 15),
+
             Text(
               text,
               style: TextStyle(
                 fontSize: 16,
                 color: isLogout
                     ? Colors.red
-                    : Theme.of(context).textTheme.bodyMedium?.color,
+                    : Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.color,
                 fontWeight: FontWeight.w500,
               ),
             ),
